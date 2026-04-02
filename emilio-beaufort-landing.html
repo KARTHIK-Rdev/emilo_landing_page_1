@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emilio Beaufort — European Craftsmanship. Global Authority.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --gold: #C9A96E;
+    --gold-light: #E8C98A;
+    --gold-dim: rgba(201,169,110,0.15);
+    --white: #F7F3EE;
+    --muted: rgba(247,243,238,0.45);
+    --glass-bg: rgba(255,255,255,0.04);
+    --glass-border: rgba(201,169,110,0.18);
+    --glass-border-soft: rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed; width: 10px; height: 10px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed; width: 38px; height: 38px;
+    border: 1px solid rgba(201,169,110,0.5); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.35s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring.hovering { width: 56px; height: 56px; border-color: var(--gold); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 76px;
+    background: rgba(8,8,8,0.55);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border-bottom: 1px solid var(--glass-border-soft);
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(8,8,8,0.82);
+    border-bottom-color: var(--glass-border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; letter-spacing: 0.12em;
+    color: var(--white); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-logo-mark {
+    width: 30px; height: 30px; border: 1px solid var(--gold);
+    border-radius: 50%; display: grid; place-items: center;
+    font-size: 11px; color: var(--gold); letter-spacing: 0;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif; font-weight: 300;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    position: relative; transition: color 0.3s ease;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 9px 24px; border-radius: 100px;
+    font-size: 11px !important; letter-spacing: 0.2em;
+    transition: all 0.3s ease !important;
+  }
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+  }
+  .nav-cta::after { display: none !important; }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: none; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 1px;
+    background: var(--white); transition: all 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* MOBILE NAV */
+  .mobile-nav {
+    position: fixed; top: 76px; left: 0; right: 0; bottom: 0;
+    background: rgba(8,8,8,0.96);
+    backdrop-filter: blur(40px);
+    z-index: 999; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 40px;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+  }
+  .mobile-nav.open { opacity: 1; pointer-events: all; }
+  .mobile-nav a {
+    font-family: 'Cormorant Garamond', serif; font-size: 36px;
+    font-weight: 300; color: var(--white); text-decoration: none;
+    letter-spacing: 0.05em; transition: color 0.3s ease;
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+
+  /* HERO */
+  #home {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    position: relative; overflow: hidden; padding: 120px 40px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,169,110,0.04) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 80% 20%, rgba(201,169,110,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .hero-label {
+    font-family: 'Jost', sans-serif; font-weight: 200;
+    font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 32px;
+    display: flex; align-items: center; gap: 16px;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  .hero-label::before, .hero-label::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 8vw, 112px);
+    font-weight: 300; line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--white); margin-bottom: 36px;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    max-width: 520px; font-size: 15px; line-height: 1.8;
+    color: var(--muted); font-weight: 300;
+    margin-bottom: 52px;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: 16px 40px; border-radius: 100px;
+    font-family: 'Jost', sans-serif; font-weight: 400;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: none;
+    transition: all 0.35s ease;
+    box-shadow: 0 0 40px rgba(201,169,110,0.25);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    box-shadow: 0 0 60px rgba(201,169,110,0.45);
+    transform: translateY(-2px);
+  }
+  .btn-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    color: var(--white); padding: 16px 40px; border-radius: 100px;
+    border: 1px solid var(--glass-border);
+    font-family: 'Jost', sans-serif; font-weight: 300;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; cursor: none;
+    transition: all 0.35s ease;
+  }
+  .btn-glass:hover {
+    background: rgba(201,169,110,0.1);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    border-top: 1px solid var(--glass-border-soft);
+    background: rgba(8,8,8,0.4); backdrop-filter: blur(10px);
+    overflow: hidden; padding: 16px 0;
+    animation: fadeUp 1s ease 1s both;
+  }
+  .ticker {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--muted); padding: 0 48px;
+    display: flex; align-items: center; gap: 48px;
+  }
+  .ticker-item::after { content: '✦'; color: var(--gold); font-size: 8px; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* SECTION COMMON */
+  section { padding: 120px 80px; position: relative; }
+  .section-label {
+    font-family: 'Jost', sans-serif; font-weight: 200;
+    font-size: 10px; letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
+  }
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 300; line-height: 1.1; color: var(--white);
+    margin-bottom: 24px;
+  }
+  .section-heading em { font-style: italic; color: var(--gold); }
+  .section-sub {
+    font-size: 15px; line-height: 1.9; color: var(--muted);
+    max-width: 560px; font-weight: 300;
+  }
+
+  /* GLASS CARD */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid var(--glass-border-soft);
+    border-radius: 24px;
+    transition: all 0.4s ease;
+  }
+  .glass-card:hover {
+    border-color: var(--glass-border);
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 1px rgba(201,169,110,0.2);
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 60px;
+  }
+  .stat-block {
+    padding: 36px 32px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border-soft);
+    text-align: center;
+  }
+  .stat-block:first-child { border-radius: 20px 0 0 20px; }
+  .stat-block:last-child { border-radius: 0 20px 20px 0; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif; font-size: 56px;
+    font-weight: 300; color: var(--gold); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); font-weight: 300;
+  }
+
+  /* ABOUT / PHILOSOPHY */
+  #about { overflow: hidden; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .about-image-wrap {
+    position: relative; border-radius: 24px; overflow: hidden;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(8,8,8,0.9));
+  }
+  .about-image-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.85) contrast(1.05);
+    transition: transform 0.8s ease;
+  }
+  .about-image-wrap:hover img { transform: scale(1.04); }
+  .about-image-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.6) 0%, transparent 50%);
+  }
+  .about-image-tag {
+    position: absolute; bottom: 28px; left: 28px;
+    background: rgba(8,8,8,0.7); backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px; padding: 10px 20px;
+    font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase;
+  }
+  .about-content { padding: 20px 0; }
+  .about-list { list-style: none; margin-top: 40px; }
+  .about-list li {
+    padding: 16px 0; border-bottom: 1px solid var(--glass-border-soft);
+    display: flex; align-items: flex-start; gap: 16px;
+    font-size: 14px; color: var(--muted); line-height: 1.7;
+  }
+  .about-list li::before {
+    content: ''; display: block; width: 20px; height: 1px;
+    background: var(--gold); margin-top: 10px; flex-shrink: 0;
+  }
+
+  /* PARTNER PROGRAM */
+  #partner { background: linear-gradient(180deg, var(--black) 0%, rgba(201,169,110,0.03) 50%, var(--black) 100%); }
+  .partner-header { text-align: center; max-width: 680px; margin: 0 auto 80px; }
+  .partner-header .section-label { justify-content: center; }
+  .partner-header .section-label::before { display: none; }
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .program-card {
+    padding: 40px 32px; border-radius: 24px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border-soft);
+    transition: all 0.4s ease;
+    position: relative; overflow: hidden;
+  }
+  .program-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.4s ease;
+  }
+  .program-card:hover { transform: translateY(-6px); border-color: var(--glass-border); }
+  .program-card:hover::before { opacity: 1; }
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--gold-dim);
+    display: grid; place-items: center; margin-bottom: 28px;
+    font-size: 22px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px;
+    font-weight: 400; color: var(--white); margin-bottom: 14px;
+  }
+  .card-text { font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+
+  /* GALLERY */
+  #craft { padding: 0; }
+  .gallery-wrap { position: relative; overflow: hidden; }
+  .gallery-main {
+    width: 100%; aspect-ratio: 16/7;
+    background: linear-gradient(135deg, #111 0%, #1a1508 100%);
+    position: relative; overflow: hidden;
+  }
+  .gallery-main img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.6);
+    transform: scale(1.02);
+    transition: transform 8s ease;
+  }
+  .gallery-main:hover img { transform: scale(1.0); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(8,8,8,0.8) 0%, transparent 50%, rgba(8,8,8,0.3) 100%);
+    display: flex; align-items: center; padding: 80px;
+  }
+  .gallery-text { max-width: 480px; }
+  .gallery-quote {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 48px);
+    font-weight: 300; font-style: italic; line-height: 1.3;
+    color: var(--white); margin-bottom: 32px;
+  }
+  .gallery-quote em { color: var(--gold); font-style: normal; }
+  .gallery-cta-strip {
+    display: flex; gap: 24px; align-items: center; flex-wrap: wrap;
+    padding: 32px 80px;
+    border-bottom: 1px solid var(--glass-border-soft);
+    background: rgba(201,169,110,0.03);
+  }
+  .strip-stat { display: flex; flex-direction: column; gap: 4px; }
+  .strip-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 36px;
+    font-weight: 300; color: var(--gold);
+  }
+  .strip-label { font-size: 10px; letter-spacing: 0.25em; color: var(--muted); text-transform: uppercase; }
+  .strip-divider { width: 1px; height: 48px; background: var(--glass-border-soft); margin: 0 16px; }
+  .strip-spacer { flex: 1; }
+
+  /* BENEFITS */
+  #benefits { }
+  .benefits-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start;
+  }
+  .benefit-list { display: flex; flex-direction: column; gap: 2px; margin-top: 48px; }
+  .benefit-item {
+    padding: 28px 32px; border-radius: 16px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border-soft);
+    cursor: none; transition: all 0.3s ease;
+    display: flex; gap: 24px; align-items: flex-start;
+  }
+  .benefit-item:hover, .benefit-item.active {
+    background: rgba(201,169,110,0.06); border-color: var(--glass-border);
+  }
+  .benefit-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 40px;
+    font-weight: 300; color: rgba(201,169,110,0.25); line-height: 1;
+    flex-shrink: 0; width: 40px;
+  }
+  .benefit-item:hover .benefit-num, .benefit-item.active .benefit-num { color: var(--gold); }
+  .benefit-info h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .benefit-info p { font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+
+  .benefits-visual {
+    position: sticky; top: 100px;
+    padding: 48px; border-radius: 28px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    text-align: center;
+  }
+  .benefits-visual-icon { font-size: 64px; margin-bottom: 32px; }
+  .benefits-visual h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: 36px;
+    font-weight: 300; color: var(--white); margin-bottom: 16px;
+  }
+  .benefits-visual p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .benefit-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; justify-content: center; }
+  .benefit-tag {
+    padding: 8px 18px; border-radius: 100px;
+    border: 1px solid var(--glass-border);
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-dim);
+  }
+
+  /* TESTIMONIALS */
+  #testimonials { overflow: hidden; }
+  .testimonials-header { text-align: center; margin-bottom: 64px; }
+  .testimonials-header .section-label { justify-content: center; }
+  .testimonials-header .section-label::before { display: none; }
+  .testimonials-track-wrap { overflow: hidden; }
+  .testimonials-track {
+    display: flex; gap: 24px;
+    animation: slideTestimonials 25s linear infinite;
+    width: max-content;
+  }
+  .testimonials-track:hover { animation-play-state: paused; }
+  @keyframes slideTestimonials {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .testi-card {
+    width: 380px; flex-shrink: 0; padding: 40px;
+    border-radius: 24px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border-soft);
+    transition: border-color 0.3s ease;
+  }
+  .testi-card:hover { border-color: var(--glass-border); }
+  .testi-stars { color: var(--gold); font-size: 14px; letter-spacing: 3px; margin-bottom: 24px; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px;
+    font-weight: 300; font-style: italic; line-height: 1.6;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--gold-dim); display: grid; place-items: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--gold);
+  }
+  .testi-name { font-size: 13px; color: var(--muted); letter-spacing: 0.1em; }
+
+  /* CTA FINAL */
+  #contact {
+    text-align: center; padding: 160px 80px;
+    position: relative; overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(201,169,110,0.08) 0%, transparent 70%);
+  }
+  .cta-ring {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.06);
+    animation: pulseRing 4s ease-in-out infinite;
+  }
+  .cta-ring-2 {
+    width: 400px; height: 400px;
+    border-color: rgba(201,169,110,0.09);
+    animation-delay: 1s;
+  }
+  @keyframes pulseRing {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+  }
+  .cta-content { position: relative; z-index: 2; }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 300; line-height: 1.1; color: var(--white);
+    margin-bottom: 24px;
+  }
+  .cta-title em { font-style: italic; color: var(--gold); }
+  .cta-sub {
+    font-size: 15px; color: var(--muted); max-width: 480px; margin: 0 auto 52px;
+    line-height: 1.8;
+  }
+  .cta-note {
+    margin-top: 24px; font-size: 11px; letter-spacing: 0.2em;
+    color: rgba(247,243,238,0.25); text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 80px;
+    border-top: 1px solid var(--glass-border-soft);
+    background: rgba(8,8,8,0.5);
+    backdrop-filter: blur(20px);
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 32px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 18px;
+    color: var(--white); letter-spacing: 0.1em;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .footer-links a {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-size: 11px; color: rgba(247,243,238,0.2);
+    letter-spacing: 0.1em; text-align: right;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* DIVIDER */
+  .gold-line {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.3; margin: 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { gap: 48px; }
+  }
+  @media (max-width: 900px) {
+    section { padding: 80px 40px; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-image-wrap { aspect-ratio: 4/3; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .benefits-visual { position: static; }
+    footer { grid-template-columns: 1fr; text-align: center; }
+    .footer-links { justify-content: center; flex-wrap: wrap; gap: 20px; }
+    .footer-copy { text-align: center; }
+    .gallery-overlay { padding: 40px; }
+    .gallery-cta-strip { padding: 24px 40px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 24px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr; gap: 2px; }
+    .stat-block:first-child { border-radius: 20px 20px 0 0; }
+    .stat-block:last-child { border-radius: 0 0 20px 20px; }
+    .gallery-main { aspect-ratio: 4/5; }
+    #contact { padding: 80px 24px; }
+    footer { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-mark">EB</div>
+    EMILIO <span>BEAUFORT</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#partner">Partner Program</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#testimonials">Partners</a></li>
+    <li><a href="#contact" class="nav-cta">Apply Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#partner" onclick="closeMenu()">Partner Program</a>
+  <a href="#benefits" onclick="closeMenu()">Benefits</a>
+  <a href="#testimonials" onclick="closeMenu()">Our Partners</a>
+  <a href="#contact" onclick="closeMenu()">Apply Now</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-label">European House of Craftsmanship</div>
+  <h1 class="hero-title">
+    European<br>
+    <em>Craftsmanship.</em><br>
+    Global Authority.
+  </h1>
+  <p class="hero-sub">A global house of premium hair extensions and wigs — crafted from 100% natural human hair, supplied exclusively to certified partner salons across 45+ cities worldwide.</p>
+  <div class="hero-btns">
+    <a href="#partner" class="btn-primary">Become a Certified Partner</a>
+    <a href="#about" class="btn-glass">Explore Our Craft</a>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <div class="ticker-item">500+ Partner Salons</div>
+      <div class="ticker-item">45+ Global Cities</div>
+      <div class="ticker-item">100% Natural Human Hair</div>
+      <div class="ticker-item">Zero Chemical Processing</div>
+      <div class="ticker-item">European Craftsmanship</div>
+      <div class="ticker-item">Salon Exclusive</div>
+      <div class="ticker-item">Official Certification</div>
+      <div class="ticker-item">Protected Territories</div>
+      <!-- duplicate for seamless loop -->
+      <div class="ticker-item">500+ Partner Salons</div>
+      <div class="ticker-item">45+ Global Cities</div>
+      <div class="ticker-item">100% Natural Human Hair</div>
+      <div class="ticker-item">Zero Chemical Processing</div>
+      <div class="ticker-item">European Craftsmanship</div>
+      <div class="ticker-item">Salon Exclusive</div>
+      <div class="ticker-item">Official Certification</div>
+      <div class="ticker-item">Protected Territories</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / PHILOSOPHY -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Hair extensions craft" />
+      <div class="about-image-overlay"></div>
+      <div class="about-image-tag">Est. European Ateliers</div>
+    </div>
+    <div class="about-content reveal reveal-delay-2">
+      <div class="section-label">Our Philosophy</div>
+      <h2 class="section-heading">True Craftsmanship<br>Cannot Be <em>Mass Produced.</em></h2>
+      <p class="section-sub">Emilio Beaufort was founded on a single principle — precision, integrity, and permanence. Rooted in European hair ateliers, we were created to restore authority and craftsmanship in an industry overwhelmed by mass production.</p>
+      <ul class="about-list">
+        <li>Every creation is crafted from 100% natural human hair, completely free from chemical processing — preserving its natural strength, texture, and longevity.</li>
+        <li>We do not operate as a retail brand. We operate as a global house serving certified professional salons exclusively.</li>
+        <li>Our mission is to empower salons with the authority, products, and certification required to deliver world-class services.</li>
+        <li>Emilio Beaufort follows a limited distribution philosophy — partnering only with selected salons to maintain exclusivity and protect partner profitability.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="stats-row reveal">
+    <div class="stat-block">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">Partner Salons Worldwide</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-number">45+</div>
+      <div class="stat-label">Global Cities</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Natural Human Hair</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- PARTNER PROGRAM -->
+<section id="partner">
+  <div class="partner-header reveal">
+    <div class="section-label">Certified Partner Program</div>
+    <h2 class="section-heading">We Don't Supply Salons.<br>We <em>Certify</em> Them.</h2>
+    <p class="section-sub" style="margin:0 auto;">Emilio Beaufort is not a product vendor. We build certified partner locations — elevating your salon into a globally recognized house of craftsmanship. This is a certification into a standard, not a transaction.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="program-card reveal reveal-delay-1">
+      <div class="card-icon">💎</div>
+      <h3 class="card-title">Premium Products</h3>
+      <p class="card-text">Exclusive access to K-Tip extensions, tape-ins, and couture wigs crafted from 100% natural, chemical-free human hair. Ready-to-sell inventory from day one.</p>
+    </div>
+    <div class="program-card reveal reveal-delay-2">
+      <div class="card-icon">🏛</div>
+      <h3 class="card-title">Brand Integration</h3>
+      <p class="card-text">Official Emilio Beaufort display systems, branding boards, and partner authorization recognition — building immediate client trust and premium salon positioning.</p>
+    </div>
+    <div class="program-card reveal reveal-delay-3">
+      <div class="card-icon">🎓</div>
+      <h3 class="card-title">Technical Certification</h3>
+      <p class="card-text">Hands-on installation mastery, professional service protocols, and official Emilio Beaufort certification for your entire team. Without certification, products are not supplied.</p>
+    </div>
+    <div class="program-card reveal reveal-delay-4">
+      <div class="card-icon">📈</div>
+      <h3 class="card-title">High-Profit Model</h3>
+      <p class="card-text">Protected territories, high product margins, zero sourcing risk, and immediate premium service capability. You operate under a global luxury brand without building one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CRAFT / GALLERY -->
+<section id="craft" style="padding:0;">
+  <div class="gallery-wrap">
+    <div class="gallery-main">
+      <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=1600&q=80" alt="Emilio Beaufort craft" />
+      <div class="gallery-overlay">
+        <div class="gallery-text reveal">
+          <div class="section-label" style="margin-bottom:24px;">Our Craft</div>
+          <p class="gallery-quote">"Not every salon becomes <em>Emilio Beaufort.</em><br>Ours do."</p>
+          <a href="#contact" class="btn-primary">Begin Your Application</a>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-cta-strip">
+      <div class="strip-stat">
+        <span class="strip-num">150+</span>
+        <span class="strip-label">Certified This Year</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-stat">
+        <span class="strip-num">500+</span>
+        <span class="strip-label">Global Partners</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-stat">
+        <span class="strip-num">45+</span>
+        <span class="strip-label">Cities Worldwide</span>
+      </div>
+      <div class="strip-spacer"></div>
+      <a href="#partner" class="btn-glass" style="font-size:11px; padding:13px 28px;">View Partner Program →</a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="benefits-grid">
+    <div>
+      <div class="section-label reveal">Partner Advantages</div>
+      <h2 class="section-heading reveal reveal-delay-1">Everything to Operate<br>at a <em>Global Standard.</em></h2>
+      <p class="section-sub reveal reveal-delay-2">Our partners do not simply purchase products — they inherit a system engineered for immediate premium operation, client trust, and sustained revenue growth.</p>
+      <div class="benefit-list reveal reveal-delay-3">
+        <div class="benefit-item active">
+          <div class="benefit-num">01</div>
+          <div class="benefit-info">
+            <h3>Premium Hair Access</h3>
+            <p>High-margin extensions and wigs crafted from 100% natural human hair. Ready to sell, zero development cost, immediate revenue generation from certified service delivery.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">02</div>
+          <div class="benefit-info">
+            <h3>Expert Certification</h3>
+            <p>Your team receives official Emilio Beaufort technical certification and hands-on training. Certified salons are trusted more. Trusted salons grow faster.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">03</div>
+          <div class="benefit-info">
+            <h3>Protected Territory</h3>
+            <p>Zero brand competition within your protected territory. Exclusivity ensures your salon commands premium pricing without competing with other Emilio Beaufort partners.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">04</div>
+          <div class="benefit-info">
+            <h3>Complete Salon Support</h3>
+            <p>From branding, display systems, and identity integration to ongoing technical guidance — we are fully present from your very first day as a certified partner.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">05</div>
+          <div class="benefit-info">
+            <h3>Global Brand Authority</h3>
+            <p>Operate under a recognized European luxury brand from day one — without the time, cost, and risk of building your own. Your salon inherits 500+ salons worth of trust.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="benefits-visual reveal reveal-delay-2">
+        <div class="benefits-visual-icon">✦</div>
+        <h2>The Emilio Beaufort Promise</h2>
+        <p>We build certified partner locations — not supplier relationships. Every partner receives a complete, ready-to-operate premium system on day one.</p>
+        <div class="benefit-tags">
+          <span class="benefit-tag">Premium Products</span>
+          <span class="benefit-tag">Certification</span>
+          <span class="benefit-tag">Brand Authority</span>
+          <span class="benefit-tag">Protected Territory</span>
+          <span class="benefit-tag">High Margins</span>
+          <span class="benefit-tag">Full Support</span>
+          <span class="benefit-tag">Global Network</span>
+          <span class="benefit-tag">Zero Risk</span>
+        </div>
+        <div style="margin-top:40px; padding-top:32px; border-top:1px solid var(--glass-border-soft);">
+          <p style="font-size:13px; color:var(--muted); line-height:1.8; font-style:italic; font-family:'Cormorant Garamond', serif; font-size:17px;">
+            "Craftsmanship | Certification | Authority"
+          </p>
+          <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:28px;">Apply for Partnership</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-label">Partner Voices</div>
+    <h2 class="section-heading">Trusted by <em>Professionals</em><br>Worldwide</h2>
+  </div>
+  <div class="testimonials-track-wrap reveal">
+    <div class="testimonials-track">
+      <!-- Set 1 -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Emilio Beaufort transformed our salon into a true extension studio — clients notice the difference from the very first appointment."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <span class="testi-name">A. Roy — Partner Salon</span>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The training and support elevated our team's skills and client confidence beyond anything we had ever experienced before."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <span class="testi-name">M. Singh — Certified Partner</span>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"We began operating under a global luxury brand from day one. The results were immediate — both in revenue and client trust."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">C</div>
+          <span class="testi-name">C. Mathew — Partner Studio</span>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The quality of the hair is incomparable. Our clients keep coming back specifically for Emilio Beaufort extensions. Nothing else compares."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <span class="testi-name">R. Patel — Certified Salon</span>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The protected territory model gave us the confidence to invest fully. No competing partners in our city — our premium positioning is unchallenged."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <span class="testi-name">S. Laurent — Partner Atelier</span>
+        </div>
+      </div>
+      <!-- Set 2 (duplicate) -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Emilio Beaufort transformed our salon into a true extension studio — clients notice the difference from the very first appointment."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <span class="testi-name">A. Roy — Partner Salon</span>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The training and support elevated our team's skills and client confidence beyond anything we had ever experienced before."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <span class="testi-name">M. Singh — Certified Partner</span>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"We began operating under a global luxury brand from day one. The results were immediate — both in revenue and client trust."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">C</div>
+          <span class="testi-name">C. Mathew — Partner Studio</span>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The quality of the hair is incomparable. Our clients keep coming back specifically for Emilio Beaufort extensions. Nothing else compares."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <span class="testi-name">R. Patel — Certified Salon</span>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The protected territory model gave us the confidence to invest fully. No competing partners in our city — our premium positioning is unchallenged."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <span class="testi-name">S. Laurent — Partner Atelier</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact">
+  <div class="cta-bg"></div>
+  <div class="cta-ring"></div>
+  <div class="cta-ring cta-ring-2"></div>
+  <div class="cta-content reveal">
+    <div class="section-label" style="justify-content:center; margin-bottom:28px;">
+      <span style="width:30px;height:1px;background:var(--gold);display:block;"></span>
+      Limited Partnerships Available
+      <span style="width:30px;height:1px;background:var(--gold);display:block;"></span>
+    </div>
+    <h2 class="cta-title">Ready to Operate Under<br>a <em>Global Standard?</em></h2>
+    <p class="cta-sub">Apply now to bring Emilio Beaufort craftsmanship to your salon. We partner with professionals who are ready to operate at a European standard of craftsmanship, authority, and profitability.</p>
+    <a href="https://emiliobeaufort.com/contact-us" class="btn-primary" target="_blank" style="font-size:13px; padding:18px 52px;">Apply to Become a Certified Partner →</a>
+    <p class="cta-note">Exclusive partnerships — not all applications are accepted</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">EMILIO <span>BEAUFORT</span></div>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#partner">Partner Program</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Emilio Beaufort. All rights reserved.</p>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button, .benefit-item, .program-card, .testi-card').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+  });
+
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  }
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ACTIVE NAV LINK HIGHLIGHT
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+    });
+  });
+
+  // BENEFIT ITEM HOVER
+  document.querySelectorAll('.benefit-item').forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      document.querySelectorAll('.benefit-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
